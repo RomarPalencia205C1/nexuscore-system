@@ -3,9 +3,12 @@ NEXUSCORE SYSTEMS - API Backend
 FastAPI server para los módulos de Transporte y Asignación.
 """
 
+import sys
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
+
+sys.setrecursionlimit(10000)
 
 from models import TransportProblem, AssignmentProblem, TransportSolver, HungarianSolver
 from groq_analyzer import analyze_transport, analyze_assignment
@@ -137,6 +140,8 @@ def solve_transport(data: TransportInput):
         return solver.solve()
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error interno al resolver: {str(e)}")
 
 
 @app.post("/api/assignment/solve")
@@ -157,6 +162,8 @@ def solve_assignment(data: AssignmentInput):
         return solver.solve()
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error interno al resolver: {str(e)}")
 
 
 # ---------------------------------------------------------------------------

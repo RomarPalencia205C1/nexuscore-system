@@ -196,8 +196,9 @@ class TransportSolver:
         """Modified Distribution Method: optimiza la solución VAM."""
         self.iterations = []
         self.total_iterations = 0
+        MAX_ITER = 500
 
-        while True:
+        while self.total_iterations < MAX_ITER:
             self.total_iterations += 1
             u, v = self._compute_potentials()
 
