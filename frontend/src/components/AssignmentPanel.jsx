@@ -6,10 +6,10 @@ const DEFAULT_N = 4;
 const DEFAULT_AGENTS = ["Ing. Ana", "Ing. Luis", "Ing. Carla", "Ing. Pedro"];
 const DEFAULT_TASKS = ["LLM-Alpha", "LLM-Beta", "LLM-Gamma", "LLM-Delta"];
 const DEFAULT_COSTS = [
-  [5, 9, 3, 8],
-  [7, 2, 6, 4],
-  [4, 8, 5, 7],
-  [6, 3, 9, 2],
+  [12, 9, 11, 8],
+  [10, 14, 12, 11],
+  [8, 11, 15, 9],
+  [9, 10, 12, 13],
 ];
 
 function createArray(len, fn) {

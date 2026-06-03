@@ -5,9 +5,9 @@ import { exportTransportPdf } from "../utils/exportPdf";
 const DEFAULT_M = 3;
 const DEFAULT_N = 4;
 const DEFAULT_COSTS = [
-  [8, 6, 10, 9],
-  [9, 12, 13, 7],
-  [14, 9, 16, 5],
+  [10, 20, 5, 11],
+  [13, 9, 12, 8],
+  [4, 15, 7, 9],
 ];
 
 function createArray(len, fn) {
